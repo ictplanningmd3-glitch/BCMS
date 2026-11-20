@@ -1,0 +1,1485 @@
+[
+  {
+    "name": "ready",
+    "input": {
+      "department": "واحد آزمون",
+      "assessedAt": "",
+      "lastReview": "",
+      "nextReview": "2026-12-01",
+      "threshold": 4,
+      "impacts": {
+        "operational": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "financial": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "legal": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "customer": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "hse": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ]
+      },
+      "normalCapacity": 100,
+      "minimumCapacity": 40,
+      "capacityUnit": "درخواست/ساعت",
+      "emergencyCapacity": 50,
+      "rto": 120,
+      "currentRto": 90,
+      "rpo": 30,
+      "currentRpo": 30,
+      "rpoNA": false,
+      "wrt": 120,
+      "currentWrt": 120,
+      "scenario": "سناریوی آزمون محاسبات",
+      "disruptionCapacity": 0,
+      "lastBackupAge": 20,
+      "bcp": "yes",
+      "bcpStatus": "approved",
+      "bcpName": "",
+      "bcpOwner": "",
+      "bcpReview": "",
+      "tested": true,
+      "testDate": "2026-11-01",
+      "testType": "technical",
+      "testResult": "pass",
+      "actualRto": 100,
+      "actualRpo": 20,
+      "actualWrt": 100,
+      "actualCapacity": 50,
+      "targetRecoverySteps": [],
+      "currentRecoverySteps": [],
+      "recoverySteps": []
+    },
+    "expected": {
+      "status": "ready",
+      "mtpd": 1440,
+      "mbco": 40,
+      "rtoGap": -30,
+      "rpoGap": 0,
+      "capacityGap": 10,
+      "exercise": {
+        "rto": "pass",
+        "rpo": "pass",
+        "mbco": "pass",
+        "overall": "pass"
+      },
+      "profiles": {
+        "target": {
+          "full": 240,
+          "wrt": 120,
+          "margin": 1200
+        },
+        "current": {
+          "full": 210,
+          "wrt": 120,
+          "margin": 1230
+        },
+        "actual": {
+          "full": 200,
+          "wrt": 100,
+          "margin": 1240
+        }
+      }
+    }
+  },
+  {
+    "name": "single-domain-threshold",
+    "input": {
+      "department": "واحد آزمون",
+      "assessedAt": "",
+      "lastReview": "",
+      "nextReview": "2026-12-01",
+      "threshold": 4,
+      "impacts": {
+        "operational": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "financial": [
+          4,
+          4,
+          4,
+          4,
+          5,
+          5
+        ],
+        "legal": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "customer": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "hse": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ]
+      },
+      "normalCapacity": 100,
+      "minimumCapacity": 40,
+      "capacityUnit": "درخواست/ساعت",
+      "emergencyCapacity": 50,
+      "rto": 120,
+      "currentRto": 90,
+      "rpo": 30,
+      "currentRpo": 30,
+      "rpoNA": false,
+      "wrt": 120,
+      "currentWrt": 120,
+      "scenario": "سناریوی آزمون محاسبات",
+      "disruptionCapacity": 0,
+      "lastBackupAge": 20,
+      "bcp": "yes",
+      "bcpStatus": "approved",
+      "bcpName": "",
+      "bcpOwner": "",
+      "bcpReview": "",
+      "tested": true,
+      "testDate": "2026-11-01",
+      "testType": "technical",
+      "testResult": "pass",
+      "actualRto": 100,
+      "actualRpo": 20,
+      "actualWrt": 100,
+      "actualCapacity": 50,
+      "targetRecoverySteps": [],
+      "currentRecoverySteps": [],
+      "recoverySteps": []
+    },
+    "expected": {
+      "status": "critical",
+      "mtpd": 60,
+      "mbco": 40,
+      "rtoGap": -30,
+      "rpoGap": 0,
+      "capacityGap": 10,
+      "exercise": {
+        "rto": "pass",
+        "rpo": "pass",
+        "mbco": "pass",
+        "overall": "pass"
+      },
+      "profiles": {
+        "target": {
+          "full": 240,
+          "wrt": 120,
+          "margin": -180
+        },
+        "current": {
+          "full": 210,
+          "wrt": 120,
+          "margin": -150
+        },
+        "actual": {
+          "full": 200,
+          "wrt": 100,
+          "margin": -140
+        }
+      }
+    }
+  },
+  {
+    "name": "rto-equal-mtpd",
+    "input": {
+      "department": "واحد آزمون",
+      "assessedAt": "",
+      "lastReview": "",
+      "nextReview": "2026-12-01",
+      "threshold": 4,
+      "impacts": {
+        "operational": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "financial": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "legal": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "customer": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "hse": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ]
+      },
+      "normalCapacity": 100,
+      "minimumCapacity": 40,
+      "capacityUnit": "درخواست/ساعت",
+      "emergencyCapacity": 50,
+      "rto": 1440,
+      "currentRto": 90,
+      "rpo": 30,
+      "currentRpo": 30,
+      "rpoNA": false,
+      "wrt": 120,
+      "currentWrt": 120,
+      "scenario": "سناریوی آزمون محاسبات",
+      "disruptionCapacity": 0,
+      "lastBackupAge": 20,
+      "bcp": "yes",
+      "bcpStatus": "approved",
+      "bcpName": "",
+      "bcpOwner": "",
+      "bcpReview": "",
+      "tested": true,
+      "testDate": "2026-11-01",
+      "testType": "technical",
+      "testResult": "pass",
+      "actualRto": 100,
+      "actualRpo": 20,
+      "actualWrt": 100,
+      "actualCapacity": 50,
+      "targetRecoverySteps": [],
+      "currentRecoverySteps": [],
+      "recoverySteps": []
+    },
+    "expected": {
+      "status": "critical",
+      "mtpd": 1440,
+      "mbco": 40,
+      "rtoGap": -1350,
+      "rpoGap": 0,
+      "capacityGap": 10,
+      "exercise": {
+        "rto": "pass",
+        "rpo": "pass",
+        "mbco": "pass",
+        "overall": "pass"
+      },
+      "profiles": {
+        "target": {
+          "full": 1560,
+          "wrt": 120,
+          "margin": -120
+        },
+        "current": {
+          "full": 210,
+          "wrt": 120,
+          "margin": 1230
+        },
+        "actual": {
+          "full": 200,
+          "wrt": 100,
+          "margin": 1240
+        }
+      }
+    }
+  },
+  {
+    "name": "rpo-gap",
+    "input": {
+      "department": "واحد آزمون",
+      "assessedAt": "",
+      "lastReview": "",
+      "nextReview": "2026-12-01",
+      "threshold": 4,
+      "impacts": {
+        "operational": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "financial": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "legal": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "customer": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "hse": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ]
+      },
+      "normalCapacity": 100,
+      "minimumCapacity": 40,
+      "capacityUnit": "درخواست/ساعت",
+      "emergencyCapacity": 50,
+      "rto": 120,
+      "currentRto": 90,
+      "rpo": 30,
+      "currentRpo": 60,
+      "rpoNA": false,
+      "wrt": 120,
+      "currentWrt": 120,
+      "scenario": "سناریوی آزمون محاسبات",
+      "disruptionCapacity": 0,
+      "lastBackupAge": 20,
+      "bcp": "yes",
+      "bcpStatus": "approved",
+      "bcpName": "",
+      "bcpOwner": "",
+      "bcpReview": "",
+      "tested": true,
+      "testDate": "2026-11-01",
+      "testType": "technical",
+      "testResult": "pass",
+      "actualRto": 100,
+      "actualRpo": 20,
+      "actualWrt": 100,
+      "actualCapacity": 50,
+      "targetRecoverySteps": [],
+      "currentRecoverySteps": [],
+      "recoverySteps": []
+    },
+    "expected": {
+      "status": "critical",
+      "mtpd": 1440,
+      "mbco": 40,
+      "rtoGap": -30,
+      "rpoGap": 30,
+      "capacityGap": 10,
+      "exercise": {
+        "rto": "pass",
+        "rpo": "pass",
+        "mbco": "pass",
+        "overall": "pass"
+      },
+      "profiles": {
+        "target": {
+          "full": 240,
+          "wrt": 120,
+          "margin": 1200
+        },
+        "current": {
+          "full": 210,
+          "wrt": 120,
+          "margin": 1230
+        },
+        "actual": {
+          "full": 200,
+          "wrt": 100,
+          "margin": 1240
+        }
+      }
+    }
+  },
+  {
+    "name": "rpo-not-applicable",
+    "input": {
+      "department": "واحد آزمون",
+      "assessedAt": "",
+      "lastReview": "",
+      "nextReview": "2026-12-01",
+      "threshold": 4,
+      "impacts": {
+        "operational": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "financial": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "legal": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "customer": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "hse": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ]
+      },
+      "normalCapacity": 100,
+      "minimumCapacity": 40,
+      "capacityUnit": "درخواست/ساعت",
+      "emergencyCapacity": 50,
+      "rto": 120,
+      "currentRto": 90,
+      "rpo": 999,
+      "currentRpo": 999,
+      "rpoNA": true,
+      "wrt": 120,
+      "currentWrt": 120,
+      "scenario": "سناریوی آزمون محاسبات",
+      "disruptionCapacity": 0,
+      "lastBackupAge": 99999,
+      "bcp": "yes",
+      "bcpStatus": "approved",
+      "bcpName": "",
+      "bcpOwner": "",
+      "bcpReview": "",
+      "tested": true,
+      "testDate": "2026-11-01",
+      "testType": "technical",
+      "testResult": "pass",
+      "actualRto": 100,
+      "actualRpo": null,
+      "actualWrt": 100,
+      "actualCapacity": 50,
+      "targetRecoverySteps": [],
+      "currentRecoverySteps": [],
+      "recoverySteps": []
+    },
+    "expected": {
+      "status": "ready",
+      "mtpd": 1440,
+      "mbco": 40,
+      "rtoGap": -30,
+      "rpoGap": null,
+      "capacityGap": 10,
+      "exercise": {
+        "rto": "pass",
+        "rpo": "na",
+        "mbco": "pass",
+        "overall": "pass"
+      },
+      "profiles": {
+        "target": {
+          "full": 240,
+          "wrt": 120,
+          "margin": 1200
+        },
+        "current": {
+          "full": 210,
+          "wrt": 120,
+          "margin": 1230
+        },
+        "actual": {
+          "full": 200,
+          "wrt": 100,
+          "margin": 1240
+        }
+      }
+    }
+  },
+  {
+    "name": "declared-pass-but-missing-evidence",
+    "input": {
+      "department": "واحد آزمون",
+      "assessedAt": "",
+      "lastReview": "",
+      "nextReview": "2026-12-01",
+      "threshold": 4,
+      "impacts": {
+        "operational": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "financial": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "legal": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "customer": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "hse": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ]
+      },
+      "normalCapacity": 100,
+      "minimumCapacity": 40,
+      "capacityUnit": "درخواست/ساعت",
+      "emergencyCapacity": 50,
+      "rto": 120,
+      "currentRto": 90,
+      "rpo": 30,
+      "currentRpo": 30,
+      "rpoNA": false,
+      "wrt": 120,
+      "currentWrt": 120,
+      "scenario": "سناریوی آزمون محاسبات",
+      "disruptionCapacity": 0,
+      "lastBackupAge": 20,
+      "bcp": "yes",
+      "bcpStatus": "approved",
+      "bcpName": "",
+      "bcpOwner": "",
+      "bcpReview": "",
+      "tested": true,
+      "testDate": "2026-11-01",
+      "testType": "technical",
+      "testResult": "pass",
+      "actualRto": null,
+      "actualRpo": null,
+      "actualWrt": null,
+      "actualCapacity": null,
+      "targetRecoverySteps": [],
+      "currentRecoverySteps": [],
+      "recoverySteps": []
+    },
+    "expected": {
+      "status": "not-tested",
+      "mtpd": 1440,
+      "mbco": 40,
+      "rtoGap": -30,
+      "rpoGap": 0,
+      "capacityGap": 10,
+      "exercise": {
+        "rto": "not-tested",
+        "rpo": "not-tested",
+        "mbco": "not-tested",
+        "overall": "not-tested"
+      },
+      "profiles": {
+        "target": {
+          "full": 240,
+          "wrt": 120,
+          "margin": 1200
+        },
+        "current": {
+          "full": 210,
+          "wrt": 120,
+          "margin": 1230
+        },
+        "actual": {
+          "full": null,
+          "wrt": null,
+          "margin": null
+        }
+      }
+    }
+  },
+  {
+    "name": "disabled-old-exercise",
+    "input": {
+      "department": "واحد آزمون",
+      "assessedAt": "",
+      "lastReview": "",
+      "nextReview": "2026-12-01",
+      "threshold": 4,
+      "impacts": {
+        "operational": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "financial": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "legal": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "customer": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "hse": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ]
+      },
+      "normalCapacity": 100,
+      "minimumCapacity": 40,
+      "capacityUnit": "درخواست/ساعت",
+      "emergencyCapacity": 50,
+      "rto": 120,
+      "currentRto": 90,
+      "rpo": 30,
+      "currentRpo": 30,
+      "rpoNA": false,
+      "wrt": 120,
+      "currentWrt": 120,
+      "scenario": "سناریوی آزمون محاسبات",
+      "disruptionCapacity": 0,
+      "lastBackupAge": 20,
+      "bcp": "yes",
+      "bcpStatus": "approved",
+      "bcpName": "",
+      "bcpOwner": "",
+      "bcpReview": "",
+      "tested": false,
+      "testDate": "2026-11-01",
+      "testType": "technical",
+      "testResult": "pass",
+      "actualRto": 100,
+      "actualRpo": 20,
+      "actualWrt": 100,
+      "actualCapacity": 50,
+      "targetRecoverySteps": [],
+      "currentRecoverySteps": [],
+      "recoverySteps": []
+    },
+    "expected": {
+      "status": "not-tested",
+      "mtpd": 1440,
+      "mbco": 40,
+      "rtoGap": -30,
+      "rpoGap": 0,
+      "capacityGap": 10,
+      "exercise": {
+        "rto": "not-tested",
+        "rpo": "not-tested",
+        "mbco": "not-tested",
+        "overall": "not-tested"
+      },
+      "profiles": {
+        "target": {
+          "full": 240,
+          "wrt": 120,
+          "margin": 1200
+        },
+        "current": {
+          "full": 210,
+          "wrt": 120,
+          "margin": 1230
+        },
+        "actual": {
+          "full": null,
+          "wrt": null,
+          "margin": null
+        }
+      }
+    }
+  },
+  {
+    "name": "derived-wrt",
+    "input": {
+      "department": "واحد آزمون",
+      "assessedAt": "",
+      "lastReview": "",
+      "nextReview": "2026-12-01",
+      "threshold": 4,
+      "impacts": {
+        "operational": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "financial": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "legal": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "customer": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "hse": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ]
+      },
+      "normalCapacity": 100,
+      "minimumCapacity": 40,
+      "capacityUnit": "درخواست/ساعت",
+      "emergencyCapacity": 50,
+      "rto": 120,
+      "currentRto": 90,
+      "rpo": 30,
+      "currentRpo": 30,
+      "rpoNA": false,
+      "wrt": null,
+      "currentWrt": 120,
+      "scenario": "سناریوی آزمون محاسبات",
+      "disruptionCapacity": 0,
+      "lastBackupAge": 20,
+      "bcp": "yes",
+      "bcpStatus": "approved",
+      "bcpName": "",
+      "bcpOwner": "",
+      "bcpReview": "",
+      "tested": true,
+      "testDate": "2026-11-01",
+      "testType": "technical",
+      "testResult": "pass",
+      "actualRto": 100,
+      "actualRpo": 20,
+      "actualWrt": 100,
+      "actualCapacity": 50,
+      "targetRecoverySteps": [
+        {
+          "id": "s1",
+          "title": "بازگشت کامل",
+          "minutes": 300,
+          "capacity": 100
+        }
+      ],
+      "currentRecoverySteps": [],
+      "recoverySteps": []
+    },
+    "expected": {
+      "status": "ready",
+      "mtpd": 1440,
+      "mbco": 40,
+      "rtoGap": -30,
+      "rpoGap": 0,
+      "capacityGap": 10,
+      "exercise": {
+        "rto": "pass",
+        "rpo": "pass",
+        "mbco": "pass",
+        "overall": "pass"
+      },
+      "profiles": {
+        "target": {
+          "full": 300,
+          "wrt": 180,
+          "margin": 1140
+        },
+        "current": {
+          "full": 210,
+          "wrt": 120,
+          "margin": 1230
+        },
+        "actual": {
+          "full": 200,
+          "wrt": 100,
+          "margin": 1240
+        }
+      }
+    }
+  },
+  {
+    "name": "inconsistent-full-step",
+    "input": {
+      "department": "واحد آزمون",
+      "assessedAt": "",
+      "lastReview": "",
+      "nextReview": "2026-12-01",
+      "threshold": 4,
+      "impacts": {
+        "operational": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "financial": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "legal": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "customer": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "hse": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ]
+      },
+      "normalCapacity": 100,
+      "minimumCapacity": 40,
+      "capacityUnit": "درخواست/ساعت",
+      "emergencyCapacity": 50,
+      "rto": 120,
+      "currentRto": 90,
+      "rpo": 30,
+      "currentRpo": 30,
+      "rpoNA": false,
+      "wrt": 120,
+      "currentWrt": 120,
+      "scenario": "سناریوی آزمون محاسبات",
+      "disruptionCapacity": 0,
+      "lastBackupAge": 20,
+      "bcp": "yes",
+      "bcpStatus": "approved",
+      "bcpName": "",
+      "bcpOwner": "",
+      "bcpReview": "",
+      "tested": true,
+      "testDate": "2026-11-01",
+      "testType": "technical",
+      "testResult": "pass",
+      "actualRto": 100,
+      "actualRpo": 20,
+      "actualWrt": 110,
+      "actualCapacity": 50,
+      "targetRecoverySteps": [],
+      "currentRecoverySteps": [],
+      "recoverySteps": [
+        {
+          "id": "s1",
+          "title": "مرحله",
+          "minutes": 200,
+          "capacity": 100
+        }
+      ]
+    },
+    "expected": {
+      "status": "critical",
+      "mtpd": 1440,
+      "mbco": 40,
+      "rtoGap": -30,
+      "rpoGap": 0,
+      "capacityGap": 10,
+      "exercise": {
+        "rto": "pass",
+        "rpo": "pass",
+        "mbco": "pass",
+        "overall": "pass"
+      },
+      "profiles": {
+        "target": {
+          "full": 240,
+          "wrt": 120,
+          "margin": 1200
+        },
+        "current": {
+          "full": 210,
+          "wrt": 120,
+          "margin": 1230
+        },
+        "actual": {
+          "full": 200,
+          "wrt": 110,
+          "margin": 1240
+        }
+      }
+    }
+  },
+  {
+    "name": "overdue-review",
+    "input": {
+      "department": "واحد آزمون",
+      "assessedAt": "",
+      "lastReview": "",
+      "nextReview": "2026-11-01",
+      "threshold": 4,
+      "impacts": {
+        "operational": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "financial": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "legal": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "customer": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "hse": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ]
+      },
+      "normalCapacity": 100,
+      "minimumCapacity": 40,
+      "capacityUnit": "درخواست/ساعت",
+      "emergencyCapacity": 50,
+      "rto": 120,
+      "currentRto": 90,
+      "rpo": 30,
+      "currentRpo": 30,
+      "rpoNA": false,
+      "wrt": 120,
+      "currentWrt": 120,
+      "scenario": "سناریوی آزمون محاسبات",
+      "disruptionCapacity": 0,
+      "lastBackupAge": 20,
+      "bcp": "yes",
+      "bcpStatus": "approved",
+      "bcpName": "",
+      "bcpOwner": "",
+      "bcpReview": "",
+      "tested": true,
+      "testDate": "2026-11-01",
+      "testType": "technical",
+      "testResult": "pass",
+      "actualRto": 100,
+      "actualRpo": 20,
+      "actualWrt": 100,
+      "actualCapacity": 50,
+      "targetRecoverySteps": [],
+      "currentRecoverySteps": [],
+      "recoverySteps": []
+    },
+    "expected": {
+      "status": "improve",
+      "mtpd": 1440,
+      "mbco": 40,
+      "rtoGap": -30,
+      "rpoGap": 0,
+      "capacityGap": 10,
+      "exercise": {
+        "rto": "pass",
+        "rpo": "pass",
+        "mbco": "pass",
+        "overall": "pass"
+      },
+      "profiles": {
+        "target": {
+          "full": 240,
+          "wrt": 120,
+          "margin": 1200
+        },
+        "current": {
+          "full": 210,
+          "wrt": 120,
+          "margin": 1230
+        },
+        "actual": {
+          "full": 200,
+          "wrt": 100,
+          "margin": 1240
+        }
+      }
+    }
+  },
+  {
+    "name": "no-bcp",
+    "input": {
+      "department": "واحد آزمون",
+      "assessedAt": "",
+      "lastReview": "",
+      "nextReview": "2026-12-01",
+      "threshold": 4,
+      "impacts": {
+        "operational": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "financial": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "legal": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "customer": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "hse": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ]
+      },
+      "normalCapacity": 100,
+      "minimumCapacity": 40,
+      "capacityUnit": "درخواست/ساعت",
+      "emergencyCapacity": 50,
+      "rto": 120,
+      "currentRto": 90,
+      "rpo": 30,
+      "currentRpo": 30,
+      "rpoNA": false,
+      "wrt": 120,
+      "currentWrt": 120,
+      "scenario": "سناریوی آزمون محاسبات",
+      "disruptionCapacity": 0,
+      "lastBackupAge": 20,
+      "bcp": "no",
+      "bcpStatus": "approved",
+      "bcpName": "",
+      "bcpOwner": "",
+      "bcpReview": "",
+      "tested": true,
+      "testDate": "2026-11-01",
+      "testType": "technical",
+      "testResult": "pass",
+      "actualRto": 100,
+      "actualRpo": 20,
+      "actualWrt": 100,
+      "actualCapacity": 50,
+      "targetRecoverySteps": [],
+      "currentRecoverySteps": [],
+      "recoverySteps": []
+    },
+    "expected": {
+      "status": "critical",
+      "mtpd": 1440,
+      "mbco": 40,
+      "rtoGap": -30,
+      "rpoGap": 0,
+      "capacityGap": 10,
+      "exercise": {
+        "rto": "not-tested",
+        "rpo": "not-tested",
+        "mbco": "not-tested",
+        "overall": "not-tested"
+      },
+      "profiles": {
+        "target": {
+          "full": 240,
+          "wrt": 120,
+          "margin": 1200
+        },
+        "current": {
+          "full": 210,
+          "wrt": 120,
+          "margin": 1230
+        },
+        "actual": {
+          "full": null,
+          "wrt": null,
+          "margin": null
+        }
+      }
+    }
+  },
+  {
+    "name": "capacity-gap",
+    "input": {
+      "department": "واحد آزمون",
+      "assessedAt": "",
+      "lastReview": "",
+      "nextReview": "2026-12-01",
+      "threshold": 4,
+      "impacts": {
+        "operational": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "financial": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "legal": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "customer": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "hse": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ]
+      },
+      "normalCapacity": 100,
+      "minimumCapacity": 40,
+      "capacityUnit": "درخواست/ساعت",
+      "emergencyCapacity": 30,
+      "rto": 120,
+      "currentRto": 90,
+      "rpo": 30,
+      "currentRpo": 30,
+      "rpoNA": false,
+      "wrt": 120,
+      "currentWrt": 120,
+      "scenario": "سناریوی آزمون محاسبات",
+      "disruptionCapacity": 0,
+      "lastBackupAge": 20,
+      "bcp": "yes",
+      "bcpStatus": "approved",
+      "bcpName": "",
+      "bcpOwner": "",
+      "bcpReview": "",
+      "tested": true,
+      "testDate": "2026-11-01",
+      "testType": "technical",
+      "testResult": "pass",
+      "actualRto": 100,
+      "actualRpo": 20,
+      "actualWrt": 100,
+      "actualCapacity": 50,
+      "targetRecoverySteps": [],
+      "currentRecoverySteps": [],
+      "recoverySteps": []
+    },
+    "expected": {
+      "status": "critical",
+      "mtpd": 1440,
+      "mbco": 40,
+      "rtoGap": -30,
+      "rpoGap": 0,
+      "capacityGap": -10,
+      "exercise": {
+        "rto": "pass",
+        "rpo": "pass",
+        "mbco": "pass",
+        "overall": "pass"
+      },
+      "profiles": {
+        "target": {
+          "full": 240,
+          "wrt": 120,
+          "margin": 1200
+        },
+        "current": {
+          "full": 210,
+          "wrt": 120,
+          "margin": 1230
+        },
+        "actual": {
+          "full": 200,
+          "wrt": 100,
+          "margin": 1240
+        }
+      }
+    }
+  },
+  {
+    "name": "backup-outside-rpo",
+    "input": {
+      "department": "واحد آزمون",
+      "assessedAt": "",
+      "lastReview": "",
+      "nextReview": "2026-12-01",
+      "threshold": 4,
+      "impacts": {
+        "operational": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "financial": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "legal": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "customer": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ],
+        "hse": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5
+        ]
+      },
+      "normalCapacity": 100,
+      "minimumCapacity": 40,
+      "capacityUnit": "درخواست/ساعت",
+      "emergencyCapacity": 50,
+      "rto": 120,
+      "currentRto": 90,
+      "rpo": 30,
+      "currentRpo": 30,
+      "rpoNA": false,
+      "wrt": 120,
+      "currentWrt": 120,
+      "scenario": "سناریوی آزمون محاسبات",
+      "disruptionCapacity": 0,
+      "lastBackupAge": 31,
+      "bcp": "yes",
+      "bcpStatus": "approved",
+      "bcpName": "",
+      "bcpOwner": "",
+      "bcpReview": "",
+      "tested": true,
+      "testDate": "2026-11-01",
+      "testType": "technical",
+      "testResult": "pass",
+      "actualRto": 100,
+      "actualRpo": 20,
+      "actualWrt": 100,
+      "actualCapacity": 50,
+      "targetRecoverySteps": [],
+      "currentRecoverySteps": [],
+      "recoverySteps": []
+    },
+    "expected": {
+      "status": "critical",
+      "mtpd": 1440,
+      "mbco": 40,
+      "rtoGap": -30,
+      "rpoGap": 0,
+      "capacityGap": 10,
+      "exercise": {
+        "rto": "pass",
+        "rpo": "pass",
+        "mbco": "pass",
+        "overall": "pass"
+      },
+      "profiles": {
+        "target": {
+          "full": 240,
+          "wrt": 120,
+          "margin": 1200
+        },
+        "current": {
+          "full": 210,
+          "wrt": 120,
+          "margin": 1230
+        },
+        "actual": {
+          "full": 200,
+          "wrt": 100,
+          "margin": 1240
+        }
+      }
+    }
+  }
+]

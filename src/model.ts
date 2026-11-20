@@ -1,6 +1,7 @@
 import Dexie from 'dexie';
 import {z} from 'zod';
 import atlas from '../public/atlas.json';
+import {continuitySchema,blankContinuity} from './continuity';
 export const STAGES=['هیچ اقدامی نشده','برنامه ریزی شده','در حال اجرا','اجرایی شده','اثربخشی تایید شده'] as const;
 export const KINDS=['اقدام بهبود','BIA','بازنگری','مانور','تست','آزمون'] as const;
 export const CATEGORIES=['مالی','عملیاتی','اعتبار و مشتری','حقوقی'] as const;
@@ -8,7 +9,7 @@ export const fmt=(n:number)=>new Intl.NumberFormat('fa-IR',{maximumFractionDigit
 const iso=z.string().refine(v=>v===''||(/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v),'تاریخ معتبر نیست');
 const num=z.number().finite().nonnegative();
 export const impactSchema=z.object({hours:num,severity:z.tuple([num.max(5),num.max(5),num.max(5),num.max(5)])});
-export const biaSchema=z.object({scope:z.string(),dependencies:z.string(),resources:z.string(),weights:z.tuple([num,num,num,num]).refine(w=>w.some(x=>x>0),'حداقل یک وزن باید مثبت باشد'),entries:z.array(impactSchema).min(1).max(30).refine(es=>new Set(es.map(e=>e.hours)).size===es.length,'بازه‌های زمانی نباید تکراری باشند'),threshold:num.max(5).positive(),rto:num.nullable(),rpo:num.nullable(),mtpd:num.nullable(),mbco:num.max(100).nullable(),approval:z.string(),justification:z.string()}).refine(b=>b.rto===null||b.mtpd===null||b.rto<b.mtpd,'RTO باید کمتر از MTPD باشد');
+export const biaSchema=z.object({scope:z.string(),dependencies:z.string(),resources:z.string(),weights:z.tuple([num,num,num,num]).refine(w=>w.some(x=>x>0),'حداقل یک وزن باید مثبت باشد'),entries:z.array(impactSchema).min(1).max(30).refine(es=>new Set(es.map(e=>e.hours)).size===es.length,'بازه‌های زمانی نباید تکراری باشند'),threshold:num.max(5).positive(),rto:num.nullable(),rpo:num.nullable(),mtpd:num.nullable(),mbco:num.max(100).nullable(),approval:z.string(),justification:z.string(),continuity:continuitySchema.default(blankContinuity)}).refine(b=>b.rto===null||b.mtpd===null||b.rto<b.mtpd,'RTO باید کمتر از MTPD باشد');
 export const taskSchema=z.object({id:z.string().min(1),domainId:z.string(),patternId:z.string(),title:z.string().trim().min(1),owner:z.string(),stage:z.enum(STAGES),kind:z.enum(KINDS),notes:z.string(),intervalDays:num.int().max(36500),lastDate:iso,bia:biaSchema});
 const profileSchema=z.object({owner:z.string(),needs:z.string(),intervalDays:num.int().max(36500),lastDate:iso,reviewKind:z.enum(KINDS)});
 const customSchema=z.object({id:z.string().min(1),domainId:z.string(),titleFa:z.string().trim().min(1),title:z.string(),definition:z.string(),simpleDefinition:z.string(),needs:z.string(),relatedPatterns:z.array(z.string()),custom:z.literal(true)});
@@ -26,7 +27,7 @@ export type Pattern={id:string;domainId:string;titleFa:string;title:string;defin
 export const domains=atlas.domains;
 export const patterns:Pattern[]=atlas.patterns.map(p=>({...p,needs:(p as {needs?:string}).needs||''}));
 export const blankStore=():Store=>({schemaVersion:'2.0.0',organization:'',activeDomains:[],activePatterns:[],customPatterns:[],profiles:{},tasks:[]});
-export const blankBia=():Bia=>({scope:'',dependencies:'',resources:'',weights:[1,1,1,1],entries:[1,4,8,24,48,72].map(hours=>({hours,severity:[0,0,0,0]})),threshold:4,rto:null,rpo:null,mtpd:null,mbco:null,approval:'',justification:''});
+export const blankBia=():Bia=>({scope:'',dependencies:'',resources:'',weights:[1,1,1,1],entries:[1,4,8,24,48,72].map(hours=>({hours,severity:[0,0,0,0]})),threshold:4,rto:null,rpo:null,mtpd:null,mbco:null,approval:'',justification:'',continuity:blankContinuity()});
 export const blankProfile=():Profile=>({owner:'',needs:'',intervalDays:0,lastDate:'',reviewKind:'بازنگری'});
 export const newTask=(domainId:string,patternId:string,kind:Task['kind']='اقدام بهبود'):Task=>({id:crypto.randomUUID(),domainId,patternId,title:'',owner:'',stage:STAGES[0],kind,notes:'',intervalDays:0,lastDate:'',bia:blankBia()});
 const db=new Dexie('dbr-continuity');db.version(1).stores({state:'id'});
