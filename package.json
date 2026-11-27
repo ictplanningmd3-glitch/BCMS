@@ -1,11 +1,11 @@
 {
   "name": "dbr-bcms",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "tsc -b && vite build && node scripts/offline.mjs && node scripts/portable.mjs",
+    "build": "tsc -b && vite build && node scripts/portable.mjs && node scripts/offline.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "test": "vitest run",
     "package": "node scripts/package.mjs"

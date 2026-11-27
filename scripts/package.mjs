@@ -19,6 +19,7 @@ guide='''راهنمای اجرای DBR
 اطلاعات در مرورگر همین دستگاه ذخیره می‌شود. پیش از جابه‌جایی فایل یا پاک‌کردن داده مرورگر، از بخش مدیریت داده، پشتیبان JSON بگیرید.
 در نسخه file://، نصب PWA و Service Worker فعال نیست؛ خود برنامه بدون اینترنت اجرا می‌شود.
 برای گزارش کامل، از بخش گزارش‌ها «گزارش HTML» بگیرید؛ فایل را باز کنید و «چاپ / ذخیره PDF» را بزنید. در پنجره چاپ Save as PDF را انتخاب کنید.
+نسخه خالی سازمان جدید از بخش پشتیبان و بازیابی قابل دریافت است؛ قبل از پاک‌کردن فضای فعلی پشتیبان بگیرید.
 مسیر کار: دامنه → فعال‌سازی دامنه و پترن → ورود به پترن → روش اجرای پترن → ارزیابی جدید.
 طرح‌ها و داده‌های هر پترن مستقل‌اند. برنامه در ابتدا فاقد اطلاعات سازمانی است.
 '''
@@ -28,7 +29,7 @@ with ZipFile(output,'w',ZIP_DEFLATED,compresslevel=9) as z:
  z.write(root/'public/assets/Yekan-LICENSE.txt','DBR-Website/Yekan-LICENSE.txt')
  for p in sorted(root.rglob('*')):
   rel=p.relative_to(root)
-  if p.is_file() and not skip.intersection(rel.parts) and p.suffix not in {'.zip','.tsbuildinfo'} and p.name!='DBR-Standalone.html':
+  if p.is_file() and not skip.intersection(rel.parts) and p.suffix not in {'.zip','.tsbuildinfo'} and rel!=Path('DBR-Standalone.html'):
    z.write(p,Path('DBR-Website/source')/rel)
 with ZipFile(output) as z:
  assert z.testzip() is None
