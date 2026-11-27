@@ -1,0 +1,14 @@
+{
+"DBR-D-01":"The organisation's ability to remain economically viable, fund continuity, adapt its strategy and value model, diversify income, and deliberately suspend non-essential activities while preserving its critical core.",
+"DBR-D-02":"The organisational, leadership, workforce and knowledge readiness needed to sustain critical services: clear accountability, cross-functional authority, capable successors, accessible knowledge and people able to work and decide under stress.",
+"DBR-D-03":"The ability to preserve essential customer outcomes through service and dependency mapping, explicit impact tolerances, alternative channels, trustworthy communication, aligned service objectives and practised manual procedures with sufficient capacity.",
+"DBR-D-04":"Software and digital-service architecture that allows critical functions to survive: modular boundaries, containment of cascading failures, and controlled degradation that preserves minimum essential service.",
+"DBR-D-05":"The ability to keep information trustworthy throughout disruption and recovery, maintaining transaction integrity, consistency and reconciliation rather than treating a technically restarted system as sufficient recovery.",
+"DBR-D-06":"The ability to sustain the technology infrastructure and physical conditions supporting critical services, including genuinely independent routes and sites, electricity, cooling, fuel and safe site access.",
+"DBR-D-07":"The identity, privileged-access and digital-trust controls needed to contain compromise while retaining safe emergency access and continuity of dependent digital and AI-enabled services.",
+"DBR-D-08":"The ability to change and maintain technology without undermining continuity: safe releases and rollback, impact-aware change governance, lifecycle renewal, and trustworthy software supply chains and configuration.",
+"DBR-D-09":"The ability to manage continuity beyond organisational boundaries, addressing third- and fourth-party concentration, joint recovery, essential supplies and spares, and shared systemic infrastructure dependencies.",
+"DBR-D-10":"The ability to retain the legal authority to operate under disruption and regulatory change, through sector coordination, appropriate reporting arrangements and products whose rules and jurisdictional constraints can be changed safely.",
+"DBR-D-11":"The ability to detect continuity signals, test severe but plausible scenarios, learn from internal and external incidents, verify remediation and independently challenge evidence and readiness claims.",
+"DBR-D-12":"The ability to command incidents and restore trustworthy operations through pre-authorised decisions, dependency-aware recovery sequencing, validated clean restoration and protected, isolated recovery resources."
+}
