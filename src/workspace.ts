@@ -1,3 +1,4 @@
+import {wizardSchema,type WizardState} from './discovery';
 import Dexie from 'dexie';
 import {z} from 'zod';
 import atlas from '../public/atlas.json';
@@ -9,7 +10,7 @@ export const stages=['هیچ اقدامی نشده','برنامه ریزی شد�
 export type Assessment=Record<string,any> & {id:string;code:string;title:string;nextReview:string};
 export type BcmsState={version:2;revision:number;records:{assessments:Assessment[]};settings:{threshold:number};audit:any[]};
 export type Action={id:string;title:string;owner:string;stage:typeof stages[number];intervalDays:number;lastDate:string;notes:string};
-export type Workspace={schemaVersion:'5.0.0';revision:number;organization:string;activeDomains:string[];activePatterns:string[];customPatterns:Pattern[];patterns:Record<string,{bcms:BcmsState;actions:Action[]}>};
+export type Workspace={schemaVersion:'5.0.0';wizard?:WizardState;revision:number;organization:string;activeDomains:string[];activePatterns:string[];customPatterns:Pattern[];patterns:Record<string,{bcms:BcmsState;actions:Action[]}>};
 export const blankWorkspace=():Workspace=>({schemaVersion:'5.0.0',revision:0,organization:'',activeDomains:[],activePatterns:[],customPatterns:[],patterns:{}});
 export const allPatterns=(s:Workspace)=>[...referencePatterns,...s.customPatterns];
 export const isActive=(s:Workspace,p:Pattern)=>s.activeDomains.includes(p.domainId)&&s.activePatterns.includes(p.id);
@@ -22,7 +23,7 @@ export function reminders(s:Workspace){const today=V8DateD.today();return allPat
 const date=z.string().refine(v=>!v||V8DateD.isoDate(v),'تاریخ نامعتبر است');
 const patternSchema=z.object({id:z.string().min(1),domainId:z.string(),titleFa:z.string().trim().min(1),title:z.string(),definition:z.string(),custom:z.boolean().optional()});
 const actionSchema=z.object({id:z.string().min(1),title:z.string().trim().min(1),owner:z.string(),stage:z.enum(stages),intervalDays:z.number().int().min(0).max(36500),lastDate:date,notes:z.string()});
-const schema=z.object({schemaVersion:z.literal('5.0.0'),revision:z.number().int().nonnegative(),organization:z.string(),activeDomains:z.array(z.string()),activePatterns:z.array(z.string()),customPatterns:z.array(patternSchema).max(1000),patterns:z.record(z.object({bcms:z.any(),actions:z.array(actionSchema).max(5000)}))});
+const schema=z.object({schemaVersion:z.literal('5.0.0'),wizard:wizardSchema.optional(),revision:z.number().int().nonnegative(),organization:z.string(),activeDomains:z.array(z.string()),activePatterns:z.array(z.string()),customPatterns:z.array(patternSchema).max(1000),patterns:z.record(z.object({bcms:z.any(),actions:z.array(actionSchema).max(5000)}))});
 export function validateWorkspace(raw:unknown):Workspace{const s=schema.parse(raw) as Workspace,ps=allPatterns(s),ids=new Set(ps.map(p=>p.id)),ds=new Set(domains.map(d=>d.id)),unique=(a:string[])=>new Set(a).size===a.length;if(!unique(ps.map(p=>p.id))||!unique(s.activeDomains)||!unique(s.activePatterns)||s.activeDomains.some(id=>!ds.has(id))||s.activePatterns.some(id=>!ids.has(id))||ps.some(p=>!ds.has(p.domainId))||Object.keys(s.patterns).some(id=>!ids.has(id)))throw Error('شناسه یا ارتباط دامنه و پترن معتبر نیست');for(const item of Object.values(s.patterns)){V8D.validateState(item.bcms,'bcms');if(!unique(item.actions.map(a=>a.id)))throw Error('شناسه اقدام تکراری است')}return s}
 const workspaceId=typeof window!=='undefined'?(window as Window & {__DBR_WORKSPACE_ID__?:string}).__DBR_WORKSPACE_ID__:undefined;
 const db=new Dexie(workspaceId?'dbr-pattern-workspace-'+workspaceId:'dbr-pattern-workspace');db.version(1).stores({state:'id'});const table=db.table('state');

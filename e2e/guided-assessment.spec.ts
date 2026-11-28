@@ -1,0 +1,35 @@
+import {test,expect} from '@playwright/test';
+import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+
+test('offline interview proposes, confirms and persists a scoped radar and downloads its terminology workbook',async({page,context})=>{
+  const doc=execFileSync('unzip',['-p','DBR-Website.zip','DBR-Website/index.html'],{maxBuffer:10_000_000});
+  const url='http://127.0.0.1:4173/wizard-offline/index.html';
+  await page.route(url,r=>r.fulfill({body:doc,contentType:'text/html;charset=utf-8'}));
+  await context.setOffline(true);
+  await page.goto(url);
+  await page.getByRole('button',{name:'شروع ارزیابی هدایت‌شده'}).click();
+  await page.locator('#story-0').fill('پرداخت مشتری را انجام می‌دهیم.');
+  await page.locator('#story-1').fill('سوابق تسویه را در سامانه نگهداری می‌کنیم. از هوش مصنوعی استفاده نمی‌کنیم.');
+  await page.getByRole('button',{name:'نمایش رادار پیشنهادی'}).click();
+  await expect(page.locator('[data-radar-pattern="DBR-P-001"]')).toHaveAttribute('data-applicable','true');
+  await expect(page.locator('[data-radar-pattern="DBR-P-039"]')).toHaveAttribute('data-applicable','false');
+  await page.getByRole('button',{name:'تأیید محدوده و شروع مصاحبه'}).click();
+  await expect(page.locator('.wiz-counter')).toContainText('DBR-P-001');
+  await page.locator('.wiz-field textarea').nth(0).fill('پرداخت معوق از منبع دوم تأمین شد.');
+  await page.locator('.wiz-field textarea').nth(1).fill('رسید تسویه مورد تأیید عملیات موجود است.');
+  await page.locator('.wiz-field select').selectOption('delivered');
+  await page.getByRole('button',{name:'ثبت و مشاهده نتیجه تا اینجا'}).click();
+  await expect(page.locator('[data-radar-pattern="DBR-P-001"]')).toHaveAttribute('data-score','75');
+  await page.reload();
+  await page.getByRole('button',{name:'باز کردن راهنمای ارزیابی'}).click();
+  await page.getByText('جدول تطبیق اصطلاحات بازیابی برای ۴۰ پترن',{exact:true}).click();
+  await expect(page.locator('.terms-table tbody tr')).toHaveCount(40);
+  const dl=page.waitForEvent('download');await page.getByText('دریافت جدول کامل Excel').click();
+  const saved=await (await dl).path();expect(readFileSync(saved!)).toEqual(readFileSync('docs/DBR-Recovery-Terms-FA.xlsx'));
+  await page.getByRole('button',{name:'ادامه یا بازبینی مصاحبه‌ها'}).click();
+  await page.locator('.wiz-field select').selectOption('unknown');
+  await page.getByRole('button',{name:'ثبت و مشاهده نتیجه تا اینجا'}).click();
+  await expect(page.locator('.wiz-kpis>div').nth(2)).toContainText('۲ از');
+  await expect(page.locator('.wiz-kpis>div').nth(1)).toContainText('۱ از');
+});

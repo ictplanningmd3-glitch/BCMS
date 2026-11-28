@@ -20,11 +20,13 @@ guide='''راهنمای اجرای DBR
 در نسخه file://، نصب PWA و Service Worker فعال نیست؛ خود برنامه بدون اینترنت اجرا می‌شود.
 برای گزارش کامل، از بخش گزارش‌ها «گزارش HTML» بگیرید؛ فایل را باز کنید و «چاپ / ذخیره PDF» را بزنید. در پنجره چاپ Save as PDF را انتخاب کنید.
 نسخه خالی سازمان جدید از بخش پشتیبان و بازیابی قابل دریافت است؛ قبل از پاک‌کردن فضای فعلی پشتیبان بگیرید.
+برای تشخیص محدوده از روی شرح کسب‌وکار، دکمه «شروع ارزیابی هدایت‌شده» را در داشبورد بزنید. جدول واژه‌های نمودار برای ۴۰ پترن در قسمت گزارش‌ها و فایل DBR-Recovery-Terms-FA.xlsx کنار برنامه قرار دارد.
 مسیر کار: دامنه → فعال‌سازی دامنه و پترن → ورود به پترن → روش اجرای پترن → ارزیابی جدید.
 طرح‌ها و داده‌های هر پترن مستقل‌اند. برنامه در ابتدا فاقد اطلاعات سازمانی است.
 '''
 with ZipFile(output,'w',ZIP_DEFLATED,compresslevel=9) as z:
  z.write(standalone,'DBR-Website/index.html')
+ z.write(root/'docs/DBR-Recovery-Terms-FA.xlsx','DBR-Website/DBR-Recovery-Terms-FA.xlsx')
  z.writestr('DBR-Website/START-HERE.txt',guide)
  z.write(root/'public/assets/Yekan-LICENSE.txt','DBR-Website/Yekan-LICENSE.txt')
  for p in sorted(root.rglob('*')):
